@@ -1,0 +1,57 @@
+<div class="md-editor" [class.md-editor--preview]="viewMode() === 'preview'">
+  <div class="md-editor__toolbar">
+    <div class="md-editor__groups">
+      @for (group of toolbar; track $index) {
+        <span class="md-editor__group">
+          @for (action of group; track action.id) {
+            <po-button
+              class="md-editor__action"
+              [p-icon]="action.icon"
+              [p-label]="action.icon ? '' : action.label"
+              kind="secondary"
+              size="small"
+              [p-disabled]="disabled || viewMode() === 'preview'"
+              [title]="action.title"
+              [attr.aria-label]="action.title"
+              (p-click)="action.run()">
+            </po-button>
+          }
+        </span>
+      }
+    </div>
+
+    <div class="md-editor__viewmodes" role="group" aria-label="Modo de visualização">
+      @for (mode of viewModes; track mode) {
+        <po-button
+          class="md-editor__action"
+          [p-icon]="viewModeIcon(mode)"
+          kind="secondary"
+          size="small"
+          [p-disabled]="disabled"
+          [class.md-editor__action--active]="viewMode() === mode"
+          [title]="viewModeLabel(mode)"
+          [attr.aria-label]="viewModeLabel(mode)"
+          (p-click)="setViewMode(mode)">
+        </po-button>
+      }
+    </div>
+  </div>
+
+  <div class="md-editor__content">
+    <textarea
+      #editorTextarea
+      class="md-editor__textarea"
+      [class.md-editor__textarea--hidden]="viewMode() === 'preview'"
+      [value]="value"
+      [disabled]="disabled"
+      placeholder="Escreva sua nota em Markdown..."
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)"
+      spellcheck="false"></textarea>
+
+    @if (viewMode() !== 'edit') {
+      <div class="md-editor__preview markdown-body" [innerHTML]="renderedPreview"></div>
+    }
+  </div>
+</div>

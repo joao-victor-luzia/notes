@@ -1,0 +1,96 @@
+<section class="note-editor" (keydown)="onKeydown($event)">
+  @if (loading()) {
+    <div class="note-editor__loading" role="status" aria-label="Carregando nota">
+      <span class="an an-circle-notch note-editor__loading-icon" aria-hidden="true"></span>
+      <span>Carregando nota...</span>
+    </div>
+  } @else if (note(); as activeNote) {
+    <header class="note-editor__header">
+      <div class="note-editor__title-area">
+        <po-input
+          class="note-editor__title"
+          name="noteTitle"
+          p-placeholder="Título da nota"
+          [ngModel]="title()"
+          (ngModelChange)="onTitleChange($event)"
+          [p-disabled]="saving()">
+        </po-input>
+        @if (isDirty()) {
+          <span class="note-editor__dirty-badge" title="Há alterações não salvas">
+            <span class="an an-circle" aria-hidden="true"></span>
+            Não salvo
+          </span>
+        }
+      </div>
+
+      <div class="note-editor__actions">
+        <po-button
+          p-label="Copiar Markdown"
+          p-icon="an an-copy"
+          kind="secondary"
+          size="small"
+          [p-disabled]="saving()"
+          (p-click)="onCopyMarkdown()">
+        </po-button>
+
+        <po-button
+          p-label="Exportar .md"
+          p-icon="an an-download-simple"
+          kind="secondary"
+          size="small"
+          [p-disabled]="saving()"
+          (p-click)="onExport()">
+        </po-button>
+
+        <po-button
+          p-label="Excluir"
+          p-icon="an an-trash"
+          kind="secondary"
+          p-danger
+          size="small"
+          [p-disabled]="saving() || isNewNote()"
+          (p-click)="onDelete()">
+        </po-button>
+
+        <po-button
+          p-label="Salvar"
+          p-icon="an an-floppy-disk"
+          kind="primary"
+          size="small"
+          [p-loading]="saving()"
+          [p-disabled]="!canSave()"
+          (p-click)="onSave()">
+        </po-button>
+      </div>
+    </header>
+
+    <div class="note-editor__body">
+      <app-markdown-editor
+        name="noteContent"
+        [ngModel]="content()"
+        (ngModelChange)="onContentChange($event)"
+        [disabled]="saving()">
+      </app-markdown-editor>
+    </div>
+
+    <footer class="note-editor__footer">
+      <span class="note-editor__meta">
+        Criada em {{ formatDate(activeNote.createdAt) }}
+      </span>
+      <span class="note-editor__meta">
+        Última alteração em {{ formatDate(activeNote.updatedAt) }}
+      </span>
+      <span class="note-editor__hint">
+        Ctrl+B negrito · Ctrl+I itálico · Ctrl+K link · Ctrl+S salvar
+      </span>
+    </footer>
+  } @else {
+    <div class="note-editor__empty">
+      <span class="an an-note-pencil note-editor__empty-icon" aria-hidden="true"></span>
+      <h2 class="note-editor__empty-title">Nenhuma nota selecionada</h2>
+      <p class="note-editor__empty-hint">
+        Selecione uma nota na lista ao lado ou crie uma nova para começar a escrever.
+      </p>
+    </div>
+  }
+</section>

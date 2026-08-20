@@ -1,0 +1,25 @@
+<div class="notes-page">
+  <div class="notes-page__sidebar">
+    <app-notes-list
+      [notes]="notes()"
+      [selectedId]="selectedNote()?.id ?? null"
+      [loading]="listLoading()"
+      (noteSelect)="onSelectNote($event)"
+      (noteCreate)="onCreateNote()"
+      (searchChange)="onSearch($event)"
+      (sortChange)="onSortChange($event)">
+    </app-notes-list>
+  </div>
+
+  <main class="notes-page__main">
+    <app-note-editor
+      [note]="selectedNote()"
+      [saving]="saving()"
+      [loading]="noteLoading()"
+      (save)="onSaveNote($event)"
+      (delete)="onDeleteNote()"
+      (markdownCopy)="onCopyMarkdown()"
+      (markdownExport)="onExportNote()">
+    </app-note-editor>
+  </main>
+</div>

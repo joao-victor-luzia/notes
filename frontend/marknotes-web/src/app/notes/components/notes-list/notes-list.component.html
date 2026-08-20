@@ -1,0 +1,69 @@
+<aside class="notes-list">
+  <header class="notes-list__header">
+    <div class="notes-list__title-row">
+      <h1 class="notes-list__title">
+        <span class="an an-notebook" aria-hidden="true"></span>
+        MarkNotes
+      </h1>
+      <po-button
+        p-label="Nova nota"
+        p-icon="an an-plus"
+        kind="primary"
+        size="small"
+        (p-click)="noteCreate.emit()">
+      </po-button>
+    </div>
+
+    <div class="notes-list__filters">
+      <po-input
+        class="notes-list__search"
+        p-placeholder="Pesquisar notas..."
+        [p-icon]="'an an-magnifying-glass'"
+        name="searchTerm"
+        [ngModel]="searchTerm"
+        (ngModelChange)="onSearch($event)">
+      </po-input>
+
+      <po-select
+        class="notes-list__sort"
+        name="sortField"
+        [p-options]="sortOptions"
+        p-field-label="label"
+        p-field-value="value"
+        [ngModel]="sortField"
+        (ngModelChange)="onSortChange($event)">
+      </po-select>
+    </div>
+  </header>
+
+  <div class="notes-list__items" [class.notes-list__items--loading]="loading()" role="list">
+    @if (loading()) {
+      <div class="notes-list__loading" role="status" aria-label="Carregando notas">
+        @for (skeleton of [1, 2, 3, 4, 5]; track skeleton) {
+          <div class="notes-list__skeleton"></div>
+        }
+      </div>
+    } @else if (notes().length === 0) {
+      <div class="notes-list__empty">
+        <span class="an an-note-blank notes-list__empty-icon" aria-hidden="true"></span>
+        <p class="notes-list__empty-title">Nenhuma nota encontrada</p>
+        <p class="notes-list__empty-hint">Crie sua primeira nota para começar.</p>
+      </div>
+    } @else {
+      @for (note of notes(); track note.id) {
+        <button
+          type="button"
+          class="notes-list__item"
+          [class.notes-list__item--active]="note.id === selectedId()"
+          role="listitem"
+          (click)="noteSelect.emit(note)">
+          <span class="notes-list__item-title">{{ note.title || 'Sem título' }}</span>
+          <span class="notes-list__item-preview">{{ note.preview }}</span>
+          <span class="notes-list__item-date" [title]="'Alterada em ' + formatDate(note.updatedAt)">
+            {{ relativeDate(note.updatedAt) }}
+          </span>
+        </button>
+      }
+    }
+  </div>
+</aside>

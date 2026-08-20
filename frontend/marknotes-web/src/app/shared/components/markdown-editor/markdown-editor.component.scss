@@ -1,0 +1,121 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid var(--color-neutral-light-40, #d4d4d4);
+  border-radius: var(--border-radius-md, 4px);
+  background: var(--color-neutral-light-00, #fff);
+  overflow: hidden;
+}
+
+.md-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.md-editor__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-neutral-light-40, #d4d4d4);
+  background: var(--color-neutral-light-20, #f0f0f0);
+}
+
+.md-editor__groups {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.md-editor__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  border-right: 1px solid var(--color-neutral-light-40, #d4d4d4);
+}
+
+.md-editor__group:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.md-editor__action {
+  display: inline-flex;
+}
+
+.md-editor__action ::ng-deep .po-button {
+  min-width: 34px;
+  padding: 6px;
+  font-size: 13px;
+}
+
+.md-editor__action--active ::ng-deep .po-button {
+  background: var(--color-neutral-light-70, #4a4a4a);
+  color: var(--color-neutral-light-00, #fff);
+}
+
+.md-editor__viewmodes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.md-editor__content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.md-editor__textarea {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 16px;
+  font-family: 'Roboto Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-neutral-dark-70, #3c3c3c);
+  background: var(--color-neutral-light-00, #fff);
+}
+
+.md-editor__textarea--hidden {
+  display: none;
+}
+
+.md-editor__preview {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 16px 20px;
+  border-left: 1px solid var(--color-neutral-light-40, #d4d4d4);
+}
+
+.md-editor--preview .md-editor__preview {
+  border-left: none;
+}
+
+@media (max-width: 768px) {
+  .md-editor__content {
+    flex-direction: column;
+  }
+
+  .md-editor__preview {
+    border-left: none;
+    border-top: 1px solid var(--color-neutral-light-40, #d4d4d4);
+    min-height: 200px;
+  }
+
+  .md-editor__textarea {
+    min-height: 220px;
+  }
+}
